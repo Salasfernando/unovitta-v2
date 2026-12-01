@@ -317,27 +317,17 @@ const TestimonialsSection: React.FC = () => {
     const updateSlidesPerPage = () => {
       if (typeof window === 'undefined') return;
 
-      if (window.innerWidth >= 1024) {
-        setSlidesPerPage(3);
-      } else if (window.innerWidth >= 768) {
-        setSlidesPerPage(2);
-      } else {
-        setSlidesPerPage(1);
-      }
+      const nextSlidesPerPage = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      setSlidesPerPage(nextSlidesPerPage);
+      setActiveIndex((prev) => Math.min(prev, Math.max(0, testimonials.length - nextSlidesPerPage)));
     };
 
     updateSlidesPerPage();
     window.addEventListener('resize', updateSlidesPerPage);
     return () => window.removeEventListener('resize', updateSlidesPerPage);
-  }, []);
+  }, [testimonials.length]);
 
   const maxIndex = Math.max(0, testimonials.length - slidesPerPage);
-
-  useEffect(() => {
-    if (activeIndex > maxIndex) {
-      setActiveIndex(maxIndex);
-    }
-  }, [activeIndex, maxIndex]);
 
   useEffect(() => {
     const autoplay = setInterval(() => {

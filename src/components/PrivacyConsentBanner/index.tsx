@@ -76,6 +76,8 @@ const PrivacyConsentBanner: React.FC<PrivacyConsentBannerProps> = ({ forceOpen =
   const [marketing, setMarketing] = React.useState(() => readPrivacyConsent()?.marketing ?? false);
 
   React.useEffect(() => {
+    // Read browser storage after hydration so the initial render matches the prerendered HTML.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setVisible(forceOpen || readPrivacyConsent() === null);
     if (forceOpen) {
       setManage(true);

@@ -90,7 +90,7 @@ Google Search Console e Bing Webmaster Tools são serviços externos: verifique 
 | Tecnologia | Função |
 | --- | --- |
 | **React 19** | Componentização modular da interface |
-| **TypeScript 5** | Tipagem estática e segurança na compilação |
+| **TypeScript 6** | Tipagem estática e segurança na compilação |
 | **Vite** | Servidor de desenvolvimento rápido e bundler otimizado |
 | **React Router DOM 7** | Gerenciamento de rotas e navegação SPA |
 | **Styled Components** | Estilização escopada com tokens de design |
@@ -160,8 +160,13 @@ unovitta-v2/
 
 ### Pré-requisitos
 
-- Node.js 20 ou superior
-- npm 10 ou superior
+- Node.js 26.14.0 LTS (linha 26; pins em `.nvmrc` e `.node-version`)
+- npm 12.2.3 (indicado em `packageManager`)
+
+As dependências usam versões estáveis mantidas, com Vite 8.4 e ESLint 10.
+O TypeScript fica em 6.0.3 porque o `typescript-eslint` 8.74 ainda exige
+TypeScript `>=4.8.4 <6.1.0`; atualize para 7 somente quando houver suporte
+oficial do parser. Vite não possui uma linha LTS formal.
 
 ### Passo a passo
 
@@ -171,7 +176,7 @@ git clone https://github.com/Salasfernando/unovitta.git
 cd unovitta
 
 # 2. Instalar dependências
-npm install
+npm ci
 
 # 3. Iniciar o servidor local
 npm run dev
