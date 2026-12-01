@@ -73,6 +73,7 @@ function enableGoogleAds(): void {
     return false;
   };
 
+  // Reuse the tag loaded by index.html instead of fetching gtag.js again.
   if (!document.getElementById('google-ads-tag')) {
     const script = document.createElement('script');
     script.id = 'google-ads-tag';

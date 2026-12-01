@@ -8,7 +8,7 @@ import WhatsAppButton from './components/WhatsAppButton';
 import PrivacyConsentBanner from './components/PrivacyConsentBanner';
 import { applySavedPrivacyConsent } from './utils/privacyConsent';
 
-import Home from './pages/Home';
+const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const Blog = lazy(() => import('./pages/Blog'));

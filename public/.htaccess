@@ -1,0 +1,13 @@
+# Hostinger/LiteSpeed: cache versioned bundles without keeping stale HTML.
+# Preserve any hosting-specific redirects/rewrite rules when merging this file.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:html)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(?:png|jpe?g|webp|avif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  </FilesMatch>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(?:js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

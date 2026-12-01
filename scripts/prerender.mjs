@@ -1,9 +1,9 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PassThrough } from 'node:stream';
 import React from 'react';
-import { renderToPipeableStream } from 'react-dom/server';
+import { prerenderToNodeStream } from 'react-dom/static';
+import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { createServer } from 'vite';
 
@@ -38,15 +38,13 @@ try {
 
   for (const routePath of prerenderPaths) {
     const sheet = new ServerStyleSheet();
-    const app = sheet.collectStyles(
-      React.createElement(
+    const app = React.createElement(
         StaticRouter,
         { location: routePath },
         React.createElement(AppShell),
-      ),
     );
 
-    const { markup, styles } = await renderRoute(app, sheet);
+    const { markup, styles } = await renderRoute(app, sheet, new ServerStyleSheet());
     const rootMarkupStart = markup.indexOf('<div');
 
     if (rootMarkupStart < 0) {
@@ -84,37 +82,27 @@ try {
   await vite.close();
 }
 
-function renderRoute(app, sheet) {
-  return new Promise((resolve, reject) => {
-    const output = new PassThrough();
-    const chunks = [];
-    let renderError;
-
-    output.on('data', chunk => chunks.push(chunk));
-    output.on('error', reject);
-    output.on('end', () => {
-      if (renderError) {
-        reject(renderError);
-        return;
-      }
-
-      resolve({
-        markup: Buffer.concat(chunks).toString('utf8'),
-        styles: sheet.getStyleTags(),
-      });
-    });
-
-    let stream;
-    stream = renderToPipeableStream(app, {
-      onAllReady() {
-        stream.pipe(output);
-      },
-      onShellError(error) {
-        reject(error);
-      },
+async function renderRoute(app, sheet, preparationSheet) {
+  let renderError;
+  try {
+    const { prelude, postponed } = await prerenderToNodeStream(preparationSheet.collectStyles(app), {
       onError(error) {
         renderError = error;
       },
     });
-  });
+    // Drain the preparation pass so all lazy modules have resolved.
+    for await (const chunk of prelude) void chunk;
+    if (renderError) throw renderError;
+    if (postponed) throw new Error('A pré-renderização deixou conteúdo pendente.');
+  } finally {
+    preparationSheet.seal();
+  }
+
+  // Resolve every lazy boundary before the final non-streaming render. This also
+  // avoids embedding React's streamed reveal scripts in a static document.
+  const markup = renderToString(sheet.collectStyles(app));
+  if (/<!--\$[?!]-->|id="S:/.test(markup)) {
+    throw new Error('O HTML estático não pode conter fallbacks de streaming.');
+  }
+  return { markup, styles: sheet.getStyleTags() };
 }

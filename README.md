@@ -186,6 +186,19 @@ A aplicação ficará disponível em `http://localhost:5173`.
 
 ### Scripts de Qualidade e Build
 
+O build aguarda os módulos das rotas e gera HTML completo, sem fallbacks de
+streaming. O plugin de styled-components mantém os identificadores de CSS iguais
+na pré-renderização e na hidratação. A imagem principal usa variantes WebP
+responsivas; as fontes externas não bloqueiam a primeira renderização.
+
+Na hospedagem Hostinger/LiteSpeed, publique também o arquivo oculto
+`dist/.htaccess`. Ele define cache de um ano para JS/CSS com hash, um dia para
+imagens e revalidação para HTML. Se já houver um `.htaccess` na hospedagem,
+mescle esse bloco preservando os redirecionamentos e regras existentes.
+Esses cabeçalhos dependem da configuração do servidor e devem ser conferidos
+após a publicação. No preview do Vite, abra rotas estáticas com barra final
+(por exemplo, `/sobre/`) para carregar seu `index.html` pré-renderizado.
+
 ```bash
 # Executar validação do ESLint
 npm run lint

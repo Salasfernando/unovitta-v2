@@ -1,5 +1,5 @@
 import React from 'react';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import { buildWhatsAppUrl, getWhatsAppLinkProps } from '../../../utils/whatsapp';
 import { trackWhatsAppConversion } from '../../../utils/analytics';
@@ -60,14 +60,8 @@ const Grid = styled.div`
   }
 `;
 
-const fadeUp = keyframes`
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-`;
-
 const HeroContent = styled.div`
   max-width: 39rem;
-  animation: ${fadeUp} 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
 `;
 
 const Eyebrow = styled.p`
@@ -195,7 +189,6 @@ const ImageFrame = styled.div`
   background: var(--color-secondary);
   box-shadow: 0 30px 70px rgba(8, 36, 32, 0.28);
   transform: rotate(1.1deg);
-  animation: ${fadeUp} 850ms 100ms cubic-bezier(0.23, 1, 0.32, 1) both;
 
   @media (min-width: 860px) {
     transform: rotate(2deg);
@@ -270,7 +263,9 @@ const HeroSection: React.FC = () => {
           </HeroContent>
           <ImageFrame>
             <HeroImage
-              src="/images/hero-equipe-paciente.jpg"
+              src="/images/hero-equipe-paciente-1200.webp"
+              srcSet="/images/hero-equipe-paciente-640.webp 640w, /images/hero-equipe-paciente-960.webp 960w, /images/hero-equipe-paciente-1200.webp 1200w"
+              sizes="(min-width: 1240px) 591px, (min-width: 860px) calc((100vw - 104px) * 0.525), calc(100vw - 54px)"
               alt="Dentista conversa com paciente em consultório odontológico"
               width={1200}
               height={900}
