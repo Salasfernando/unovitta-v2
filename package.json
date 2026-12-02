@@ -12,6 +12,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
+    "test:ai": "npm run build && node --experimental-strip-types --test tests/ai-readiness.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

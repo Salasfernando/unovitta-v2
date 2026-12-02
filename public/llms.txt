@@ -18,13 +18,13 @@
 ## Principais Tratamentos e Páginas Estratégicas
 
 - [Página Inicial](https://www.unovitta.com.br/): Apresentação da clínica, como funciona a avaliação odontológica em Brazlândia, depoimentos de pacientes e canais de agendamento.
-- [Todos os Tratamentos e Especialidades](https://www.unovitta.com.br/servicos): Visão geral de Odontologia Preventiva, Odontologia Estética, Ortodontia, Implantes Dentários, Endodontia (canal) e Odontopediatria.
-- [Implantes Dentários em Brazlândia](https://www.unovitta.com.br/servicos/implantes): Reabilitação oral com planejamento individualizado para recuperar a função mastigatória, conforto e estética natural.
-- [Alinhadores Transparentes em Brazlândia](https://www.unovitta.com.br/servicos/alinhadores): Ortodontia discreta e moderna com planejamento digital para alinhar os dentes com conforto.
-- [Odontologia Estética e Lentes de Contato Dental em Brazlândia](https://www.unovitta.com.br/servicos/estetica): Facetas, lentes de contato dental e restaurações estéticas planejadas com naturalidade e equilíbrio facial.
-- [Clareamento Dental em Brazlândia](https://www.unovitta.com.br/servicos/clareamento): Clareamento dental supervisionado (consultório e caseiro) com orientação profissional para controle de sensibilidade.
-- [Sobre a UnoVitta Clínicas](https://www.unovitta.com.br/sobre): História, missão e valores focados em humanização, tecnologia, prevenção e resultados naturais.
-- [Contato, Telefone e Localização](https://www.unovitta.com.br/contato): Agendamento rápido via WhatsApp, telefone, formulário e rota pelo Google Maps / Waze em Brazlândia - DF.
+- [Todos os Tratamentos e Especialidades](https://www.unovitta.com.br/servicos/): Visão geral de Odontologia Preventiva, Odontologia Estética, Ortodontia, Implantes Dentários, Endodontia (canal) e Odontopediatria.
+- [Implantes Dentários em Brazlândia](https://www.unovitta.com.br/servicos/implantes/): Reabilitação oral com planejamento individualizado para recuperar a função mastigatória, conforto e estética natural.
+- [Alinhadores Transparentes em Brazlândia](https://www.unovitta.com.br/servicos/alinhadores/): Ortodontia discreta e moderna com planejamento digital para alinhar os dentes com conforto.
+- [Odontologia Estética e Lentes de Contato Dental em Brazlândia](https://www.unovitta.com.br/servicos/estetica/): Facetas, lentes de contato dental e restaurações estéticas planejadas com naturalidade e equilíbrio facial.
+- [Clareamento Dental em Brazlândia](https://www.unovitta.com.br/servicos/clareamento/): Clareamento dental supervisionado (consultório e caseiro) com orientação profissional para controle de sensibilidade.
+- [Sobre a UnoVitta Clínicas](https://www.unovitta.com.br/sobre/): História, missão e valores focados em humanização, tecnologia, prevenção e resultados naturais.
+- [Contato, Telefone e Localização](https://www.unovitta.com.br/contato/): Agendamento rápido via WhatsApp, telefone, formulário e rota pelo Google Maps / Waze em Brazlândia - DF.
 
 ## Perguntas Frequentes (FAQ)
 
@@ -39,13 +39,20 @@
 
 ## Artigos Educativos sobre Saúde Bucal (Blog)
 
-- [Índice do Blog](https://www.unovitta.com.br/blog)
-- [Como manter uma saúde bucal perfeita durante todo o ano](https://www.unovitta.com.br/blog/saude-bucal-perfeita)
-- [Os benefícios da odontologia digital para pacientes e dentistas](https://www.unovitta.com.br/blog/os-beneficios-da-odontologia-digital)
-- [Exames odontológicos preventivos: quais você deve fazer regularmente](https://www.unovitta.com.br/blog/exames-odontologicos-preventivos)
-- [Alimentação e saúde bucal: o que comer para ter dentes fortes](https://www.unovitta.com.br/blog/alimentacao-e-saude-bucal)
-- [Clareamento dental: mitos e verdades sobre o procedimento](https://www.unovitta.com.br/blog/clareamento-dental-mitos-e-verdades)
-- [Bruxismo: como identificar e tratar o ranger de dentes](https://www.unovitta.com.br/blog/bruxismo-como-identificar-e-tratar)
-- [Ansiedade odontológica: como superar o medo de ir ao dentista](https://www.unovitta.com.br/blog/ansiedade-odontologica-como-superar)
-- [Ortodontia invisível: vantagens dos alinhadores transparentes](https://www.unovitta.com.br/blog/ortodontia-invisivel-vantagens)
-- [Implantes dentários: tudo o que você precisa saber antes de fazer](https://www.unovitta.com.br/blog/implantes-dentarios-tudo-o-que-voce-precisa-saber)
+- [Índice do Blog](https://www.unovitta.com.br/blog/)
+- [Como manter uma saúde bucal perfeita durante todo o ano](https://www.unovitta.com.br/blog/saude-bucal-perfeita/)
+- [Os benefícios da odontologia digital para pacientes e dentistas](https://www.unovitta.com.br/blog/os-beneficios-da-odontologia-digital/)
+- [Exames odontológicos preventivos: quais você deve fazer regularmente](https://www.unovitta.com.br/blog/exames-odontologicos-preventivos/)
+- [Alimentação e saúde bucal: o que comer para ter dentes fortes](https://www.unovitta.com.br/blog/alimentacao-e-saude-bucal/)
+- [Clareamento dental: mitos e verdades sobre o procedimento](https://www.unovitta.com.br/blog/clareamento-dental-mitos-e-verdades/)
+- [Bruxismo: como identificar e tratar o ranger de dentes](https://www.unovitta.com.br/blog/bruxismo-como-identificar-e-tratar/)
+- [Ansiedade odontológica: como superar o medo de ir ao dentista](https://www.unovitta.com.br/blog/ansiedade-odontologica-como-superar/)
+- [Ortodontia invisível: vantagens dos alinhadores transparentes](https://www.unovitta.com.br/blog/ortodontia-invisivel-vantagens/)
+- [Implantes dentários: tudo o que você precisa saber antes de fazer](https://www.unovitta.com.br/blog/implantes-dentarios-tudo-o-que-voce-precisa-saber/)
+
+## Formatos e páginas institucionais
+
+- [Política de Privacidade](https://www.unovitta.com.br/privacidade/)
+- [Conteúdo da página inicial em Markdown](https://www.unovitta.com.br/index.md)
+- Cada página pública oferece sua representação em Markdown em "index.md" no mesmo diretório.
+- As ferramentas de navegador disponíveis consultam somente informações públicas; o contato e o envio de mensagens continuam a cargo do visitante.

@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import SEO from '../../components/SEO';
-import { TELEPHONE_LINK } from '../../utils/whatsapp';
+import { clinicSchema, siteUrl, treatmentPages } from '../../data/clinic';
 import HeroSection from '../../components/sections/Hero';
 import PainPointsSection from '../../components/sections/PainPoints';
 import HowItWorksSection from '../../components/sections/HowItWorks';
@@ -13,47 +13,33 @@ import HomeEnhancements from '../../components/sections/HomeEnhancements';
 
 const HomeContainer = styled.div``;
 
-const homeSchema = {
+const homeSchema = clinicSchema;
+
+const websiteSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Dentist',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
   name: 'UnoVitta Clínicas',
-  url: 'https://www.unovitta.com.br/',
-  telephone: TELEPHONE_LINK,
-  image: 'https://www.unovitta.com.br/images/hero-equipe-paciente.jpg',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Quadra 37, Conjunto A, lote 2 - loja 3, Vila São José',
-    addressLocality: 'Brazlândia',
-    addressRegion: 'DF',
-    postalCode: '72700-000',
-    addressCountry: 'BR'
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: -15.663365,
-    longitude: -48.201212
-  },
-  areaServed: 'Brazlândia, Brasília - DF',
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '08:00',
-      closes: '18:00'
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: 'Saturday',
-      opens: '08:00',
-      closes: '12:00'
-    }
+  url: `${siteUrl}/`,
+  inLanguage: 'pt-BR',
+  publisher: { '@id': clinicSchema['@id'] },
+  hasPart: [
+    { '@type': 'AboutPage', name: 'Sobre a UnoVitta', url: `${siteUrl}/sobre/` },
+    { '@type': 'ContactPage', name: 'Contato', url: `${siteUrl}/contato/` },
+    { '@type': 'WebPage', name: 'Política de Privacidade', url: `${siteUrl}/privacidade/` },
   ],
-  sameAs: [
-    'https://www.instagram.com/unovittaclinicas',
-    'https://pt-br.facebook.com/unovitta/'
-  ]
 };
 
+const servicesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Tratamentos da UnoVitta',
+  itemListElement: treatmentPages.map((treatment, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: { '@type': 'Service', ...treatment, provider: { '@id': clinicSchema['@id'] } },
+  })),
+};
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -90,7 +76,7 @@ const Home: React.FC = () => {
         keywords="avaliação odontológica em Brazlândia, clínica odontológica, dentista em Brazlândia, agendar avaliação, tratamento dentário"
         canonical="/"
         image="/images/hero-equipe-paciente.jpg"
-        schema={[homeSchema, faqSchema]}
+        schema={[homeSchema, websiteSchema, servicesSchema, faqSchema]}
       />
       <HeroSection />
       <PainPointsSection />

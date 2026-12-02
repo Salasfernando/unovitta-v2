@@ -6,6 +6,7 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { createServer } from 'vite';
+import { lastContentChange, pageMarkdown } from './site-content.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const siteOrigin = 'https://www.unovitta.com.br';
@@ -75,9 +76,19 @@ try {
 
     await mkdir(path.dirname(outputPath), { recursive: true });
     await writeFile(outputPath, renderedDocument, 'utf8');
+    if (!isNotFoundPage) {
+      await writeFile(path.join(pageDirectory, 'index.md'), pageMarkdown(renderedDocument, `${siteOrigin}${routePath}`), 'utf8');
+    }
     sheet.seal();
     console.log(`Pré-renderizada: ${isNotFoundPage ? '/404.html' : routePath}`);
   }
+  const datedSitemap = sitemap.replace(/<url>([\s\S]*?)<\/url>/g, (entry, body) => {
+    const loc = body.match(/<loc>\s*([^<]+)\s*<\/loc>/)?.[1];
+    if (!loc) return entry;
+    const modified = lastContentChange(projectRoot, new URL(loc).pathname);
+    return modified ? entry.replace('</loc>', `</loc>\n    <lastmod>${modified}</lastmod>`) : entry;
+  });
+  await writeFile(path.join(outputDirectory, 'sitemap.xml'), datedSitemap, 'utf8');
 } finally {
   await vite.close();
 }

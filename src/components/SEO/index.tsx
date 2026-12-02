@@ -65,6 +65,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:image:alt" content={`${fullTitle} — ${siteName}`} data-seo="true" />
       {keywords && <meta name="keywords" content={keywords} data-seo="true" />}
       {canonical && <link rel="canonical" href={fullUrl} data-seo="true" />}
+      {canonical && <link rel="alternate" type="text/markdown" href={`${fullUrl}index.md`} data-seo="true" />}
       {schema ? (
         <script
           type="application/ld+json"
