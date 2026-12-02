@@ -104,6 +104,18 @@ const CarouselDots = styled.div`
   flex: 1;
 `;
 
+const PauseButton = styled.button`
+  display: block;
+  margin: 0 auto 1rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--border-radius);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+`;
+
 const CarouselDot = styled.button<{ $active: boolean }>`
   width: 0.75rem;
   height: 0.75rem;
@@ -118,22 +130,28 @@ const CarouselOverflow = styled.div`
   overflow: hidden;
 `;
 
-const CarouselTrack = styled.div<{ translate: number }>`
+const CarouselTrack = styled.div<{ $index: number }>`
   display: flex;
   gap: 1.25rem;
   transition: transform 0.45s ease;
-  transform: translateX(${({ translate }) => translate}%);
+  transform: translateX(calc(${({ $index }) => -$index} * (100% + 1.25rem)));
+  @media (min-width: 768px) {
+    transform: translateX(calc(${({ $index }) => -$index} * (50% + 0.625rem)));
+  }
+  @media (min-width: 1024px) {
+    transform: translateX(calc(${({ $index }) => -$index} * ((100% + 1.25rem) / 3)));
+  }
 `;
 
 const Slide = styled.div`
   flex: 0 0 100%;
 
   @media (min-width: 768px) {
-    flex: 0 0 50%;
+    flex: 0 0 calc((100% - 1.25rem) / 2);
   }
 
   @media (min-width: 1024px) {
-    flex: 0 0 33.3333%;
+    flex: 0 0 calc((100% - 2.5rem) / 3);
   }
 `;
 
@@ -312,6 +330,17 @@ const TestimonialsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [slidesPerPage, setSlidesPerPage] = useState(1);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     const updateSlidesPerPage = () => {
@@ -330,14 +359,13 @@ const TestimonialsSection: React.FC = () => {
   const maxIndex = Math.max(0, testimonials.length - slidesPerPage);
 
   useEffect(() => {
+    if (paused || reducedMotion || interacting) return;
     const autoplay = setInterval(() => {
       setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
     }, 6000);
 
     return () => clearInterval(autoplay);
-  }, [maxIndex]);
-
-  const translateValue = -(activeIndex * (100 / slidesPerPage));
+  }, [maxIndex, paused, reducedMotion, interacting]);
 
   return (
     <TestimonialsContainer id="depoimentos">
@@ -351,7 +379,16 @@ const TestimonialsSection: React.FC = () => {
           </SectionDescription>
         </SectionHeader>
 
-        <CarouselWrapper>
+        <CarouselWrapper
+          onMouseEnter={() => setInteracting(true)}
+          onMouseLeave={() => setInteracting(false)}
+          onFocusCapture={(event) => {
+            if (!(event.target as HTMLElement).closest('[data-carousel-playback]')) setPaused(true);
+          }}
+        >
+          <PauseButton data-carousel-playback type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused || reducedMotion} disabled={reducedMotion}>
+            {reducedMotion ? 'Avanço automático desativado' : paused ? 'Retomar depoimentos' : 'Pausar depoimentos'}
+          </PauseButton>
           <CarouselControls>
             <CarouselButton
               type="button"
@@ -370,6 +407,7 @@ const TestimonialsSection: React.FC = () => {
                   $active={index === activeIndex}
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Ir para slide ${index + 1}`}
+                  aria-current={index === activeIndex ? 'true' : undefined}
                 />
               ))}
             </CarouselDots>
@@ -385,8 +423,9 @@ const TestimonialsSection: React.FC = () => {
           </CarouselControls>
 
           <CarouselOverflow>
-            <CarouselTrack translate={translateValue}
-              onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+            <CarouselTrack $index={activeIndex}
+              onTouchStart={(e) => { setPaused(true); setTouchStartX(e.touches[0].clientX); }}
+              onTouchCancel={() => setTouchStartX(null)}
               onTouchEnd={(e) => {
                 if (touchStartX === null) return;
                 const touchEndX = e.changedTouches[0].clientX;

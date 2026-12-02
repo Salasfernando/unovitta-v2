@@ -94,6 +94,7 @@ const PrivacyConsentBanner: React.FC<PrivacyConsentBannerProps> = ({ forceOpen =
   }, []);
 
   const save = (allowMarketing: boolean) => {
+    setMarketing(allowMarketing);
     savePrivacyConsent(allowMarketing);
     setVisible(false);
     onClose?.();
@@ -105,7 +106,7 @@ const PrivacyConsentBanner: React.FC<PrivacyConsentBannerProps> = ({ forceOpen =
     <ConsentPanel role="region" aria-labelledby="privacy-consent-title" aria-describedby="privacy-consent-copy">
       <ConsentTitle id="privacy-consent-title">Privacidade e cookies</ConsentTitle>
       <ConsentCopy id="privacy-consent-copy">
-        Usamos armazenamento necessário para lembrar sua escolha. Com sua autorização, ativamos medição de conversões do Google Ads. Você pode aceitar, rejeitar ou configurar essa opção. Consulte a{' '}
+        Usamos armazenamento necessário para lembrar sua escolha. Com sua autorização, ativamos medição de navegação e conversões com Google Analytics e Google Ads. Você pode aceitar, rejeitar ou configurar essa opção. Consulte a{' '}
         <Link to="/privacidade">Política de Privacidade</Link>.
       </ConsentCopy>
       {manage && (
@@ -116,7 +117,7 @@ const PrivacyConsentBanner: React.FC<PrivacyConsentBannerProps> = ({ forceOpen =
           </label>
           <label>
             <input type="checkbox" checked={marketing} onChange={(event) => setMarketing(event.target.checked)} />
-            <span><strong>Medição de marketing</strong> — Google Ads mede conversões de anúncios e pode usar cookies próprios.</span>
+            <span><strong>Medição de marketing</strong> — Google Analytics e Google Ads medem navegação e conversões e podem usar cookies próprios.</span>
           </label>
         </Preferences>
       )}

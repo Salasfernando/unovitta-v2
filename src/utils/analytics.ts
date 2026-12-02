@@ -10,17 +10,9 @@ declare global {
 const DEFAULT_GA4_MEASUREMENT_ID = 'G-R46VM95LRK';
 const GA4_MEASUREMENT_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim() || DEFAULT_GA4_MEASUREMENT_ID;
 
-export const initializeGA4 = (): void => {
-  if (!GA4_MEASUREMENT_ID || typeof window.gtag !== 'function') return;
-
-  // A tag Google já carregada no index.html é compartilhada pelo Ads e pelo GA4.
-  // O envio de page_view fica a cargo do rastreador de rotas React.
-  window.gtag('config', GA4_MEASUREMENT_ID, { send_page_view: false });
-};
-
 const sendEvent = (name: string, params: Record<string, unknown>): void => {
   if (!GA4_MEASUREMENT_ID || typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-  if (readPrivacyConsent()?.marketing === false) return;
+  if (readPrivacyConsent()?.marketing !== true) return;
   window.gtag('event', name, params);
 };
 
@@ -41,7 +33,7 @@ export const trackWhatsAppConversion = (context?: WhatsAppClickContext, textOver
     page_location: getPageLocation(),
   });
 
-  if (readPrivacyConsent()?.marketing === false) return;
+  if (readPrivacyConsent()?.marketing !== true) return;
   if (typeof window !== 'undefined' && typeof window.gtag_report_conversion_whatsapp === 'function') {
     window.gtag_report_conversion_whatsapp();
   }

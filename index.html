@@ -15,70 +15,22 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=optional" /></noscript>
   <title>UnoVitta Clínicas</title>
 
-  <!-- Google Tag Manager -->
-  <script>
-    (function (w, d, s, l, i) {
-      w[l] = w[l] || [];
-      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s),
-        dl = l != 'dataLayer' ? '&l=' + l : '';
-      j.async = true;
-      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-      f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-NFJQ9KNC');
-  </script>
-  <!-- End Google Tag Manager -->
-
-  <!-- Google tag (gtag.js) - Google Ads & GA4 -->
-  <script id="google-ads-tag" async src="https://www.googletagmanager.com/gtag/js?id=AW-962820594"></script>
+  <!-- Consent is denied before any optional tag can load. -->
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag("js", new Date());
-
-    gtag("config", "AW-962820594");
-    gtag("config", "G-R46VM95LRK", { send_page_view: false });
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
   </script>
-
-  <script>
-    function gtag_report_conversion_whatsapp(url) {
-      gtag("event", "conversion", {
-        "send_to": "AW-962820594/_qA-CK2N8aIaEPLzjcsD",
-        "value": 1.0,
-        "currency": "BRL",
-        "event_callback": function () { }
-      });
-      return false;
-    }
-  </script>
-
-  <script>
-    function gtag_report_conversion_contact(url) {
-      var callback = function () {
-        if (typeof (url) != "undefined") {
-          window.location = url;
-        }
-      };
-      gtag("event", "conversion", {
-        "send_to": "AW-962820594/0EUkCN3XqcQaEPLzjcsD", // ID for Contact conversion
-        "value": 1.0,
-        "currency": "BRL",
-        "event_callback": callback
-      });
-      return false;
-    }
-  </script>
-
   <!-- Meta Tags for Microsoft Bing Webmaster Tools Validation -->
   <meta name="msvalidate.01" content="A7AA20554CF980331062653107736DD8" />
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFJQ9KNC" height="0" width="0"
-      style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

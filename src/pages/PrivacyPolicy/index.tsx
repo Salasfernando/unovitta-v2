@@ -52,7 +52,7 @@ const PrivacyPolicy: React.FC = () => (
     <h2>Dados tratados e finalidades</h2>
     <ul>
       <li><strong>Formulário de contato:</strong> nome e telefone, necessários para identificar e retornar seu pedido; horário preferencial e tratamento de interesse são opcionais. A informação sobre o tratamento pode revelar dado de saúde, por isso solicitamos autorização específica antes de encaminhar o formulário.</li>
-      <li><strong>Navegação e anúncios:</strong> se você autorizar a medição de marketing, o Google Ads poderá tratar identificadores e eventos de conversão quando você interagir com links de contato. A escolha fica salva no armazenamento local do navegador.</li>
+      <li><strong>Navegação e anúncios:</strong> se você autorizar a medição de marketing, o Google Analytics e o Google Ads poderão tratar identificadores, visualizações de páginas e eventos de conversão quando você navegar ou interagir com links de contato. A escolha fica salva no armazenamento local do navegador.</li>
       <li><strong>Mapa:</strong> o mapa do Google só é carregado depois que você escolhe “Carregar mapa do Google”. Antes disso, o navegador não carrega o conteúdo incorporado.</li>
       <li><strong>Recursos externos:</strong> algumas fontes e imagens vêm de serviços externos, como Google Fonts e Unsplash. Ao abrir páginas que usam esses recursos, o navegador pode se conectar a esses provedores e compartilhar dados técnicos, como endereço IP e informações do navegador, conforme as políticas deles.</li>
     </ul>
@@ -67,10 +67,10 @@ const PrivacyPolicy: React.FC = () => (
 
     <h2>Bases e escolhas</h2>
     <p>
-      Para nome e telefone, a clínica usa os dados para tomar providências solicitadas por você antes de um possível atendimento, nos termos do art. 7º, V, da LGPD. O interesse em tratamento é opcional e pode revelar dado de saúde; se preenchido, só é encaminhado após a autorização específica e destacada exibida no formulário, nos termos do art. 11, I. A medição de conversões do Google Ads depende da sua autorização para essa finalidade. Você pode rejeitar ou retirar essa autorização a qualquer momento em “Preferências de cookies”, no rodapé.
+      Para nome e telefone, a clínica usa os dados para tomar providências solicitadas por você antes de um possível atendimento, nos termos do art. 7º, V, da LGPD. O interesse em tratamento é opcional e pode revelar dado de saúde; se preenchido, só é encaminhado após a autorização específica e destacada exibida no formulário, nos termos do art. 11, I. A medição de navegação e conversões com Google Analytics e Google Ads depende da sua autorização para essa finalidade. Você pode rejeitar ou retirar essa autorização a qualquer momento em “Preferências de cookies”, no rodapé.
     </p>
     <p>
-      A escolha de cookies não altera a possibilidade de navegar, ligar ou contatar a clínica. Se você rejeitar antes de aceitar, o site não carrega o Google Ads. Se retirar uma autorização já dada, o site bloqueia novos eventos de marketing e remove cookies próprios conhecidos quando tecnicamente possível; o script já carregado pode permanecer na memória do navegador até você sair da página.
+      A escolha de cookies não altera a possibilidade de navegar, ligar ou contatar a clínica. Se você rejeitar antes de aceitar, o site não carrega as tags do Google Analytics e do Google Ads. Se retirar uma autorização já dada, o site bloqueia novos eventos de marketing e remove cookies próprios conhecidos quando tecnicamente possível; o script já carregado pode permanecer na memória do navegador até você sair da página.
     </p>
 
     <h2>Compartilhamento e serviços externos</h2>

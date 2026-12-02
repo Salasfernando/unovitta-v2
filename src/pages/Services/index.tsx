@@ -267,7 +267,6 @@ const Services: React.FC = () => {
         'Prevenção de cáries'
       ],
       image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      detailUrl: '/servicos/clareamento'
     },
 
     {

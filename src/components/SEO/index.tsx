@@ -28,11 +28,16 @@ const SEO: React.FC<SEOProps> = ({
   robots = 'index, follow'
 }) => {
   const siteUrl = SITE_URL;
-  const fullUrl = canonical
+  const rawUrl = canonical
     ? canonical.startsWith('http://') || canonical.startsWith('https://')
       ? canonical
       : `${siteUrl}${canonical}`
     : siteUrl;
+  const normalizedUrl = new URL(rawUrl);
+  if (normalizedUrl.origin === siteUrl && !normalizedUrl.pathname.endsWith('/')) {
+    normalizedUrl.pathname += '/';
+  }
+  const fullUrl = normalizedUrl.href;
   const imageUrl = image.startsWith('http://') || image.startsWith('https://') ? image : `${siteUrl}${image}`;
   const fullTitle = title.toLowerCase().includes('unovitta') ? title : `${title} | UnoVitta`;
   const siteName = SITE_NAME;
