@@ -17,7 +17,7 @@
   AddType text/markdown .md
 </IfModule>
 <IfModule mod_headers.c>
-  Header set Link "<https://www.unovitta.com.br/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://www.unovitta.com.br/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  Header set Link "<https://www.unovitta.com.br/llms.txt>; rel=describedby, <https://www.unovitta.com.br/sitemap.xml>; rel=sitemap"
   <FilesMatch "\.(?:html|md)$">
     Header merge Vary "Accept"
   </FilesMatch>
