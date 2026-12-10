@@ -4,6 +4,9 @@ import SEO from '../../components/SEO';
 import { getWhatsAppLinkProps } from '../../utils/whatsapp';
 import { trackArticleShare } from '../../utils/analytics';
 import ResponsiveImage from '../../components/ui/ResponsiveImage';
+import Breadcrumbs from '../../components/ui/Breadcrumbs';
+import { absoluteUrl, buildBreadcrumbSchema } from '../../utils/breadcrumbs';
+import NotFound from '../NotFound';
 
 const BlogPostContainer = styled.div`
   padding: 6.5rem 0;
@@ -230,25 +233,6 @@ const RelatedPostLink = styled(Link)`
   
   &:hover {
     text-decoration: underline;
-  }
-`;
-
-const BackToButton = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: var(--spacing-6);
-  color: var(--color-primary);
-  font-weight: 500;
-  text-decoration: none;
-  
-  &:hover {
-    text-decoration: underline;
-  }
-  
-  svg {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-right: var(--spacing-2);
   }
 `;
 
@@ -659,20 +643,7 @@ const BlogPost = () => {
 
   // Se o post não for encontrado, exibe uma mensagem
   if (!postData) {
-    return (
-      <BlogPostContainer>
-        <ContentContainer>
-          <BackToButton to="/blog">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Voltar para o Blog
-          </BackToButton>
-          <h1>Post não encontrado</h1>
-          <p>O post que você está procurando não existe ou foi movido.</p>
-        </ContentContainer>
-      </BlogPostContainer>
-    );
+    return <NotFound />;
   }
 
   // Filtrar posts relacionados com base nos IDs definidos em postData.relatedPosts
@@ -682,7 +653,8 @@ const BlogPost = () => {
     : [];
 
   // URLs de compartilhamento (exemplo)
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
+  // Canonical URL: identical on the server and in the browser (no hydration mismatch).
+  const currentUrl = absoluteUrl(`/blog/${postData.slug}/`);
   const shareUrls = {
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`,
     twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(postData.title)}`,
@@ -710,11 +682,17 @@ const BlogPost = () => {
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': currentUrl || `https://www.unovitta.com.br/blog/${slug}`
+      '@id': currentUrl
     },
     articleSection: postData.category,
     inLanguage: 'pt-BR'
   };
+
+  const breadcrumbItems = [
+    { name: 'Início', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: postData.title, path: `/blog/${postData.slug}/` }
+  ];
 
   return (
     <>
@@ -726,16 +704,11 @@ const BlogPost = () => {
         author={postData.seo.author}
         canonical={`/blog/${slug}`}
         type="article"
-        schema={articleSchema}
+        schema={[articleSchema, buildBreadcrumbSchema(breadcrumbItems)]}
       />
       <BlogPostContainer>
         <ContentContainer>
-          <BackToButton to="/blog">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Voltar para o Blog
-          </BackToButton>
+          <Breadcrumbs items={breadcrumbItems} />
 
           <BlogHeader>
             {/* Correção: Usar postData para exibir o título */}

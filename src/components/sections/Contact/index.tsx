@@ -362,8 +362,15 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!privacyConsent) return;
+    // Client-side only: the form never reaches a server, it just pre-fills a WhatsApp message.
+    const clean = (value: string, max: number) =>
+      Array.from(value, char => (char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127 ? ' ' : char)).join('').trim().slice(0, max);
+    const safeName = clean(name, 80);
+    const safePhone = clean(phone, 20);
+    const safeTreatment = clean(treatment, 80);
+    if (safeName.length < 2 || safePhone.replace(/\D/g, '').length < 8) return;
 
-    const message = `Olá, gostaria de agendar uma avaliação odontológica.\n\nNome: ${name}\nTelefone: ${phone}\nTratamento de interesse: ${treatment || 'Não informado'}\nMelhor horário para contato: ${bestTime || 'Não informado'}\n\nAutorizo o envio destes dados à UnoVitta pelo WhatsApp para responder ao meu pedido, conforme a Política de Privacidade.`;
+    const message = `Olá, gostaria de agendar uma avaliação odontológica.\n\nNome: ${safeName}\nTelefone: ${safePhone}\nTratamento de interesse: ${safeTreatment || 'Não informado'}\nMelhor horário para contato: ${bestTime || 'Não informado'}\n\nAutorizo o envio destes dados à UnoVitta pelo WhatsApp para responder ao meu pedido, conforme a Política de Privacidade.`;
     const url = buildWhatsAppUrl(message);
 
     trackContactFormSubmit();
@@ -440,6 +447,9 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     placeholder="Nome completo"
+                    autoComplete="name"
+                    minLength={2}
+                    maxLength={80}
                     required
                   />
                   <FormLabel htmlFor="contact-phone">Telefone</FormLabel>
@@ -450,6 +460,11 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
                     placeholder="Telefone"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    pattern="[0-9 \(\)+\-]{8,20}"
+                    title="Informe um telefone com DDD, usando apenas números, espaços, parênteses, + ou -."
+                    maxLength={20}
                     required
                   />
                   <FormLabel htmlFor="contact-treatment">Tratamento de interesse</FormLabel>
@@ -460,6 +475,7 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
                     value={treatment}
                     onChange={(event) => setTreatment(event.target.value)}
                     placeholder="Tratamento de interesse"
+                    maxLength={80}
                   />
                   <FormLabel htmlFor="contact-best-time">Melhor horário para contato</FormLabel>
                   <FormSelect
@@ -468,7 +484,7 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
                     value={bestTime}
                     onChange={(event) => setBestTime(event.target.value)}
                   >
-                    <option value="">Melhor horário para contato</option>
+                    <option value="">Selecione um período</option>
                     <option value="manha">Manhã</option>
                     <option value="tarde">Tarde</option>
                     <option value="noite">Noite</option>
