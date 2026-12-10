@@ -1,7 +1,18 @@
 # Hostinger/LiteSpeed: cache versioned bundles without keeping stale HTML.
 # Preserve any hosting-specific redirects/rewrite rules when merging this file.
+# Custom 404 page (prerendered by scripts/prerender.mjs) and no directory listings.
+ErrorDocument 404 /404.html
+Options -Indexes
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Never serve hidden files (.git, .env, .htaccess...), except /.well-known/.
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  # Force HTTPS on the canonical www host. The X-Forwarded-Proto check avoids a
+  # redirect loop if a CDN/proxy terminates TLS in front of the server.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://www.unovitta.com.br%{REQUEST_URI} [R=301,L,NE]
   # Keep assets and real 404s intact; prerendered pages use directories.
   RewriteCond %{HTTP_HOST} ^unovitta\.com\.br$ [NC]
   RewriteRule ^ https://www.unovitta.com.br%{REQUEST_URI} [R=301,L,NE]
@@ -17,6 +28,16 @@
   AddType text/markdown .md
 </IfModule>
 <IfModule mod_headers.c>
+  # Security headers. The CSP only restricts framing, <base> and plugins, so it
+  # cannot break Google tags, fonts, the Maps embed or inline styles.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
   Header set Link "<https://www.unovitta.com.br/llms.txt>; rel=describedby, <https://www.unovitta.com.br/sitemap.xml>; rel=sitemap"
   <FilesMatch "\.(?:html|md)$">
     Header merge Vary "Accept"

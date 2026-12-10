@@ -495,8 +495,8 @@ const TestimonialsSection: React.FC = () => {
               <IndicatorText>Foco em conforto e segurança</IndicatorText>
             </IndicatorCard>
             <IndicatorCard>
-              <IndicatorNumber>24/7</IndicatorNumber>
-              <IndicatorText>Atendimento via WhatsApp</IndicatorText>
+              <IndicatorNumber>Seg–Sáb</IndicatorNumber>
+              <IndicatorText>Atendimento via WhatsApp no horário da clínica</IndicatorText>
             </IndicatorCard>
           </IndicatorsGrid>
         </TrustIndicatorsSection>

@@ -7,6 +7,9 @@ import { Button, FAQItem, SectionHeader, TrustMetric } from '../../components/ui
 import { buildWhatsAppUrl, getWhatsAppLinkProps } from '../../utils/whatsapp';
 import { trackWhatsAppConversion } from '../../utils/analytics';
 import PriorityImage from '../../components/ui/PriorityImage';
+import Breadcrumbs from '../../components/ui/Breadcrumbs';
+import { buildBreadcrumbSchema } from '../../utils/breadcrumbs';
+import NotFound from '../NotFound';
 
 type TreatmentData = {
   slug: string;
@@ -277,7 +280,7 @@ const TreatmentPage: React.FC = () => {
   const whatsappProps = getWhatsAppLinkProps();
 
   if (!treatment) {
-    return <Page><ContentSection><Container><SectionHeader title="Tratamento não encontrado" description="Volte para a página de tratamentos e escolha um novo caminho." /></Container></ContentSection></Page>;
+    return <NotFound />;
   }
 
   const whatsappUrl = buildWhatsAppUrl(`Olá, gostaria de agendar uma avaliação sobre ${treatment.title} na UnoVitta.`);
@@ -286,7 +289,7 @@ const TreatmentPage: React.FC = () => {
     '@type': 'MedicalWebPage',
     name: treatment.title,
     description: treatment.description,
-    url: `https://www.unovitta.com.br/servicos/${treatment.slug}`,
+    url: `https://www.unovitta.com.br/servicos/${treatment.slug}/`,
     image: treatment.image,
     about: { '@type': 'MedicalProcedure', name: treatment.title },
     publisher: { '@type': 'Organization', name: 'UnoVitta Clínicas', url: 'https://www.unovitta.com.br/' }
@@ -305,30 +308,12 @@ const TreatmentPage: React.FC = () => {
     }))
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Início',
-        item: 'https://www.unovitta.com.br/'
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Tratamentos',
-        item: 'https://www.unovitta.com.br/servicos'
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: treatment.title,
-        item: `https://www.unovitta.com.br/servicos/${treatment.slug}`
-      }
-    ]
-  };
+  const breadcrumbItems = [
+    { name: 'Início', path: '/' },
+    { name: 'Tratamentos', path: '/servicos/' },
+    { name: treatment.title, path: `/servicos/${treatment.slug}/` }
+  ];
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
 
   return (
     <Page>
@@ -344,6 +329,7 @@ const TreatmentPage: React.FC = () => {
         <Container>
           <HeroGrid>
             <HeroCopy>
+              <Breadcrumbs items={breadcrumbItems} tone="light" />
               <HeroEyebrow>{treatment.eyebrow}</HeroEyebrow>
               <HeroTitle>{treatment.title}</HeroTitle>
               <HeroDescription>{treatment.shortDescription}</HeroDescription>
