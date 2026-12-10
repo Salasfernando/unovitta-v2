@@ -283,11 +283,11 @@ const Footer: React.FC = () => {
             <FooterTitle>Links Rápidos</FooterTitle>
             <FooterLinksList>
               <FooterLinkItem><FooterLink to="/">Início</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/sobre">Sobre Nós</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/servicos">Serviços</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/blog">Blog</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/contato">Contato</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/privacidade">Política de Privacidade</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/sobre/">Sobre Nós</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/servicos/">Serviços</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/blog/">Blog</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/contato/">Contato</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/privacidade/">Política de Privacidade</FooterLink></FooterLinkItem>
               <FooterLinkItem>
                 <button
                   type="button"
@@ -304,11 +304,11 @@ const Footer: React.FC = () => {
           <FooterColumn>
             <FooterTitle>Nossos Serviços</FooterTitle>
             <FooterLinksList>
-              <FooterLinkItem><FooterLink to="/servicos/estetica">Lentes de Contato Dental</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/servicos/implantes">Implantes Dentários</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/servicos/alinhadores">Alinhadores Transparentes</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/servicos/clareamento">Clareamento Dental</FooterLink></FooterLinkItem>
-              <FooterLinkItem><FooterLink to="/servicos/alinhadores">Ortodontia e alinhadores</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/servicos/estetica/">Lentes de Contato Dental</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/servicos/implantes/">Implantes Dentários</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/servicos/alinhadores/">Alinhadores Transparentes</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/servicos/clareamento/">Clareamento Dental</FooterLink></FooterLinkItem>
+              <FooterLinkItem><FooterLink to="/servicos/alinhadores/">Ortodontia e alinhadores</FooterLink></FooterLinkItem>
             </FooterLinksList>
           </FooterColumn>
 

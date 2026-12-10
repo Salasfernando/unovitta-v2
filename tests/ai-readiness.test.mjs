@@ -51,3 +51,30 @@ test('Every published route has content Markdown, an alternate, and a real Git m
     assert.equal(entry.match(/<lastmod>(.*?)<\/lastmod>/)?.[1], lastContentChange(process.cwd(), url.pathname));
   }
 });
+
+test('Internal page links point directly to sitemap canonicals, and every page is reachable', async () => {
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+  const canonicals = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url));
+  const inbound = new Set();
+  for (const canonical of canonicals) {
+    const page = new URL(canonical);
+    const html = await readFile(path.join('dist', page.pathname, 'index.html'), 'utf8');
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`), canonical);
+    assert.ok(html.includes('name="robots" content="index, follow"'), canonical);
+    for (const [, rawHref] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const destination = new URL(rawHref.replace(/&amp;/g, '&'), canonical);
+      if (destination.origin !== page.origin || /\.[^/]+$/.test(destination.pathname)) continue;
+      // Search strings and fragments do not change the canonical path target.
+      const target = `${destination.origin}${destination.pathname}`;
+      assert.ok(canonicals.has(target), `${canonical} links to noncanonical or missing page ${destination.href}`);
+      inbound.add(target);
+    }
+    if (page.pathname.startsWith('/blog/') && page.pathname !== '/blog/') {
+      const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+        .flatMap(([, json]) => JSON.parse(json));
+      const article = schemas.find(node => node['@type'] === 'BlogPosting');
+      assert.equal(article?.mainEntityOfPage['@id'], canonical);
+    }
+  }
+  assert.deepEqual([...canonicals].filter(url => !inbound.has(url)), [], 'Sitemap pages must have incoming links');
+});

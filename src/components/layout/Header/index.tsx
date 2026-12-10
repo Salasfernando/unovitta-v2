@@ -6,10 +6,10 @@ import { trackWhatsAppConversion } from '../../../utils/analytics';
 
 const navItems = [
   { label: 'Início', to: '/' },
-  { label: 'Tratamentos', to: '/servicos' },
-  { label: 'Sobre', to: '/sobre' },
-  { label: 'Blog', to: '/blog' },
-  { label: 'Contato', to: '/contato' },
+  { label: 'Tratamentos', to: '/servicos/' },
+  { label: 'Sobre', to: '/sobre/' },
+  { label: 'Blog', to: '/blog/' },
+  { label: 'Contato', to: '/contato/' },
 ];
 
 const HeaderContainer = styled.header`
@@ -160,7 +160,11 @@ const Header: React.FC = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  const isActive = (path: string) => location.pathname === path || (path !== '/' && location.pathname.startsWith(path));
+  const isActive = (path: string) => {
+    const current = location.pathname.replace(/\/+$/, '') || '/';
+    const destination = path.replace(/\/+$/, '') || '/';
+    return current === destination || (destination !== '/' && current.startsWith(`${destination}/`));
+  };
 
   const handleWhatsAppClick = () => {
     trackWhatsAppConversion('header_cta', 'Agende sua avaliação');

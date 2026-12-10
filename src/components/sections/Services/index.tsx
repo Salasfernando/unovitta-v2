@@ -266,7 +266,7 @@ const ServicesSection: React.FC = () => {
                   </svg>
                 </ServiceLink>
                 {['implantes', 'estetica', 'alinhadores', 'clareamento'].includes(service.slug) && (
-                  <ServiceDetailLink to={`/servicos/${service.slug}`}>
+                  <ServiceDetailLink to={`/servicos/${service.slug}/`}>
                     Ver detalhes <span aria-hidden="true">→</span>
                   </ServiceDetailLink>
                 )}

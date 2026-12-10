@@ -282,7 +282,7 @@ const Services: React.FC = () => {
         'Design de sorriso'
       ],
       image: 'https://images.unsplash.com/photo-1694675236489-d73651370688?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      detailUrl: '/servicos/estetica'
+      detailUrl: '/servicos/estetica/'
     },
 
     {
@@ -298,7 +298,7 @@ const Services: React.FC = () => {
         'Tratamento para adultos'
       ],
       image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      detailUrl: '/servicos/alinhadores'
+      detailUrl: '/servicos/alinhadores/'
     },
 
     {
@@ -314,7 +314,7 @@ const Services: React.FC = () => {
         'Reabilitação total'
       ],
       image: 'https://images.unsplash.com/photo-1468493858157-0da44aaf1d13?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      detailUrl: '/servicos/implantes'
+      detailUrl: '/servicos/implantes/'
     },
 
     {
@@ -360,7 +360,7 @@ const Services: React.FC = () => {
         title="Tratamentos odontológicos em Brazlândia"
         description="Conheça os tratamentos odontológicos da UnoVitta em Brazlândia e encontre o melhor caminho para cuidar do seu sorriso com segurança."
         keywords="odontologia preventiva, odontologia estética, ortodontia, implantes dentários, endodontia, odontopediatria"
-        canonical="/servicos"
+        canonical="/servicos/"
         schema={servicesSchema}
       />
       
@@ -385,7 +385,7 @@ const Services: React.FC = () => {
           >
             Agendar avaliação pelo WhatsApp
           </PrimaryLink>
-          <SecondaryLink to="/contato" aria-label="Converse com um especialista da UnoVitta">
+          <SecondaryLink to="/contato/" aria-label="Converse com um especialista da UnoVitta">
             Converse com um especialista
           </SecondaryLink>
         </PageActions>

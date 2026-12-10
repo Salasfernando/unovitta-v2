@@ -385,7 +385,7 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
           title="Contato e Localização em Brazlândia"
           description="Fale com a UnoVitta e agende sua avaliação odontológica por WhatsApp ou telefone. Atendimento rápido para Brazlândia e região com foco em cuidado, conforto e resultados reais."
           keywords="contato, agendar avaliação, WhatsApp odontológico, clínica odontológica Brazlândia, telefone UnoVitta, avaliação odontológica"
-          canonical="/contato"
+          canonical="/contato/"
           schema={contactSchema}
         />
       )}
@@ -503,7 +503,7 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
                       Autorizo o envio dos dados acima, inclusive do tratamento de interesse se preenchido, à UnoVitta pelo WhatsApp para responder ao meu pedido.
                     </label>
                   </PrivacyConsent>
-                  <small id="privacy-consent-description">Consulte a <a href="/privacidade">Política de Privacidade</a>. O formulário só abre o WhatsApp após seu envio.</small>
+                  <small id="privacy-consent-description">Consulte a <a href="/privacidade/">Política de Privacidade</a>. O formulário só abre o WhatsApp após seu envio.</small>
                   <FormButton type="submit" aria-label="Enviar formulário de contato para o WhatsApp">Enviar meus dados</FormButton>
                 </ContactForm>
               </ContactItem>

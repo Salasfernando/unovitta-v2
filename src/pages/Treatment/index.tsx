@@ -321,7 +321,7 @@ const TreatmentPage: React.FC = () => {
         title={`${treatment.title} em Brazlândia`}
         description={treatment.shortDescription}
         keywords={treatment.keywords}
-        canonical={`/servicos/${treatment.slug}`}
+        canonical={`/servicos/${treatment.slug}/`}
         image={treatment.image}
         schema={[medicalWebPageSchema, faqSchema, breadcrumbSchema]}
       />

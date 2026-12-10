@@ -276,7 +276,7 @@ const Blog: React.FC = () => {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: 'Blog de Saúde Bucal e Odontologia — UnoVitta Clínicas',
-    url: 'https://www.unovitta.com.br/blog',
+    url: 'https://www.unovitta.com.br/blog/',
     description: 'Artigos e dicas de saúde bucal da UnoVitta Clínicas em Brazlândia. Conteúdos sobre odontologia preventiva, implantes, alinhadores, clareamento e cuidados diários.',
     publisher: {
       '@type': 'Organization',
@@ -291,7 +291,7 @@ const Blog: React.FC = () => {
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.excerpt,
-      url: `https://www.unovitta.com.br/blog/${post.slug}`,
+      url: `https://www.unovitta.com.br/blog/${post.slug}/`,
       image: post.image
     }))
   };
@@ -302,7 +302,7 @@ const Blog: React.FC = () => {
         title="Blog de Saúde Bucal e Odontologia"
         description="Artigos e dicas de saúde bucal da UnoVitta Clínicas em Brazlândia. Conteúdos sobre odontologia preventiva, implantes, alinhadores, clareamento e cuidados diários."
         keywords="blog odontológico, artigos de saúde bucal, dicas de higiene dental, odontologia preventiva, tratamentos dentários, dentista Brazlândia"
-        canonical="/blog"
+        canonical="/blog/"
         type="website"
         schema={blogSchema}
       />
@@ -335,7 +335,7 @@ const Blog: React.FC = () => {
                 </BlogMeta>
                 <BlogTitle>{post.title}</BlogTitle>
                 <BlogExcerpt>{post.excerpt}</BlogExcerpt>
-                <ReadMoreLink to={`/blog/${post.slug}`}>
+                <ReadMoreLink to={`/blog/${post.slug}/`}>
                   Ler mais
                   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />

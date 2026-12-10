@@ -196,7 +196,7 @@ const BlogSection: React.FC = () => {
       excerpt: "Descubra o que é verdade e o que é mito sobre o clareamento dental, e como realizar o procedimento de forma segura para obter resultados duradouros.",
       category: "Odontologia Estética",
       image: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-      slug: "clareamento-dental"
+      slug: "clareamento-dental-mitos-e-verdades"
     },
     {
       id: 6,
@@ -204,7 +204,7 @@ const BlogSection: React.FC = () => {
       excerpt: "Confira dicas para identificar sinais de bruxismo, entenda suas causas e conheça os tratamentos disponíveis para proteger seus dentes do desgaste.",
       category: "Disfunções Temporomandibulares",
       image: "https://plus.unsplash.com/premium_photo-1673773401710-d23ef113e06f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      slug: "bruxismo"
+      slug: "bruxismo-como-identificar-e-tratar"
     },
   ];
 
@@ -237,7 +237,7 @@ const BlogSection: React.FC = () => {
                 </BlogMeta>
                 <BlogTitle>{post.title}</BlogTitle>
                 <BlogExcerpt>{post.excerpt}</BlogExcerpt>
-                <ReadMoreLink to={`/blog/${post.slug}`}>
+                <ReadMoreLink to={`/blog/${post.slug}/`}>
                   Ler mais
                   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -248,7 +248,7 @@ const BlogSection: React.FC = () => {
           ))}
         </BlogGrid>
 
-        <ViewAllButton to="/blog">
+        <ViewAllButton to="/blog/">
           Ver todos os artigos
         </ViewAllButton>
       </ContentContainer>

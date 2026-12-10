@@ -107,7 +107,7 @@ const PrivacyConsentBanner: React.FC<PrivacyConsentBannerProps> = ({ forceOpen =
       <ConsentTitle id="privacy-consent-title">Privacidade e cookies</ConsentTitle>
       <ConsentCopy id="privacy-consent-copy">
         Usamos armazenamento necessário para lembrar sua escolha. Com sua autorização, ativamos medição de navegação e conversões com Google Analytics e Google Ads. Você pode aceitar, rejeitar ou configurar essa opção. Consulte a{' '}
-        <Link to="/privacidade">Política de Privacidade</Link>.
+        <Link to="/privacidade/">Política de Privacidade</Link>.
       </ConsentCopy>
       {manage && (
         <Preferences>

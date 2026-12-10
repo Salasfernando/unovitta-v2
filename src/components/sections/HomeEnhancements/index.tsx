@@ -126,7 +126,7 @@ const HomeEnhancements: React.FC = () => (
             <TeamBody><TeamName>Dra. Mariana Santos</TeamName><TeamRole>Implantes e reabilitação</TeamRole><TeamNote>Segurança e acompanhamento em cada etapa.</TeamNote></TeamBody>
           </TeamCard>
         </TeamGrid>
-        <SectionLink href="/sobre">Conhecer a clínica e a equipe <FaArrowRight aria-hidden="true" /></SectionLink>
+        <SectionLink href="/sobre/">Conhecer a clínica e a equipe <FaArrowRight aria-hidden="true" /></SectionLink>
       </Container>
     </Section> */}
 

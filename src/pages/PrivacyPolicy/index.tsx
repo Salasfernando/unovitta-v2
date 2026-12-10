@@ -25,7 +25,7 @@ const privacySchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Política de Privacidade — UnoVitta Clínicas',
-  url: 'https://www.unovitta.com.br/privacidade',
+  url: 'https://www.unovitta.com.br/privacidade/',
   description: 'Saiba como a UnoVitta trata dados pessoais enviados pelo site, utiliza cookies e compartilha informações com serviços externos.'
 };
 
@@ -34,7 +34,7 @@ const PrivacyPolicy: React.FC = () => (
     <SEO
       title="Política de Privacidade"
       description="Saiba como a UnoVitta trata dados pessoais enviados pelo site, utiliza cookies e compartilha informações com serviços externos."
-      canonical="/privacidade"
+      canonical="/privacidade/"
       robots="index, follow"
       schema={privacySchema}
     />

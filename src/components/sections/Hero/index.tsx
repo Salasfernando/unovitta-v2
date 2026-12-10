@@ -253,7 +253,7 @@ const HeroSection: React.FC = () => {
               >
                 Agendar minha avaliação
               </PrimaryButton>
-              <SecondaryButton to="/servicos">Conhecer tratamentos</SecondaryButton>
+              <SecondaryButton to="/servicos/">Conhecer tratamentos</SecondaryButton>
             </ButtonGroup>
             <TrustLine>
               <span>Atendimento humanizado</span>

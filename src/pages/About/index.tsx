@@ -123,7 +123,7 @@ const aboutSchema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: 'Sobre a UnoVitta Clínicas em Brazlândia',
-  url: 'https://www.unovitta.com.br/sobre',
+  url: 'https://www.unovitta.com.br/sobre/',
   description: 'Conheça a UnoVitta em Brazlândia, DF: clínica odontológica comprometida com a excelência em saúde bucal, atendimento humanizado e soluções personalizadas.',
   mainEntity: {
     '@type': 'Dentist',
@@ -148,7 +148,7 @@ const About: React.FC = () => {
         title="Sobre a UnoVitta Clínicas em Brazlândia"
         description="Conheça a UnoVitta em Brazlândia, DF: uma clínica odontológica comprometida com a excelência em saúde bucal, atendimento humanizado e soluções personalizadas para cada paciente."
         keywords="clínica odontológica em Brazlândia, sobre a UnoVitta, equipe odontológica, dentistas em Brazlândia, missão, valores, história"
-        canonical="/sobre"
+        canonical="/sobre/"
         schema={aboutSchema}
       />
 

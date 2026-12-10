@@ -272,7 +272,7 @@ const toAuthorSchema = (authorLabel: string) => {
     return {
       '@type': 'Organization',
       name: 'UnoVitta Clínicas',
-      url: 'https://www.unovitta.com.br/sobre'
+      url: 'https://www.unovitta.com.br/sobre/'
     };
   }
   const match = authorLabel.match(/^(Dra?\.)\s+(.+)$/i);
@@ -280,7 +280,7 @@ const toAuthorSchema = (authorLabel: string) => {
     '@type': 'Person',
     name: match ? match[2] : authorLabel,
     ...(match ? { honorificPrefix: match[1] } : {}),
-    url: 'https://www.unovitta.com.br/sobre'
+    url: 'https://www.unovitta.com.br/sobre/'
   };
 };
 
@@ -702,7 +702,7 @@ const BlogPost = () => {
         keywords={postData.seo.keywords}
         image={postData.seo.image}
         author={postData.seo.author}
-        canonical={`/blog/${slug}`}
+        canonical={`/blog/${slug}/`}
         type="article"
         schema={[articleSchema, buildBreadcrumbSchema(breadcrumbItems)]}
       />
@@ -788,7 +788,7 @@ const BlogPost = () => {
                     </RelatedImageContainer>
                     <RelatedContent>
                       <RelatedPostTitle>{relatedPost.title}</RelatedPostTitle>
-                      <RelatedPostLink to={`/blog/${relatedPost.slug}`}>
+                      <RelatedPostLink to={`/blog/${relatedPost.slug}/`}>
                         Ler mais
                       </RelatedPostLink>
                     </RelatedContent>
