@@ -53,7 +53,7 @@ const PrivacyPolicy: React.FC = () => (
     <ul>
       <li><strong>Formulário de contato:</strong> nome e telefone, necessários para identificar e retornar seu pedido; horário preferencial e tratamento de interesse são opcionais. A informação sobre o tratamento pode revelar dado de saúde, por isso solicitamos autorização específica antes de encaminhar o formulário.</li>
       <li><strong>Navegação e anúncios:</strong> se você autorizar a medição de marketing, o Google Analytics e o Google Ads poderão tratar identificadores, visualizações de páginas e eventos de conversão quando você navegar ou interagir com links de contato. A escolha fica salva no armazenamento local do navegador.</li>
-      <li><strong>Mapa:</strong> o mapa do Google só é carregado depois que você escolhe “Carregar mapa do Google”. Antes disso, o navegador não carrega o conteúdo incorporado.</li>
+      <li><strong>Mapa:</strong> as páginas com a seção de localização exibem um mapa incorporado do Google. Ao abri-las, o navegador se conecta ao Google, que pode tratar dados técnicos, como endereço IP e informações do navegador, conforme as políticas dele.</li>
       <li><strong>Recursos externos:</strong> algumas fontes e imagens vêm de serviços externos, como Google Fonts e Unsplash. Ao abrir páginas que usam esses recursos, o navegador pode se conectar a esses provedores e compartilhar dados técnicos, como endereço IP e informações do navegador, conforme as políticas deles.</li>
     </ul>
 
