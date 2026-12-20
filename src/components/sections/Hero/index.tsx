@@ -69,7 +69,8 @@ const Eyebrow = styled.p`
   align-items: center;
   gap: 0.65rem;
   margin-bottom: 1.25rem;
-  color: var(--color-secondary);
+  /* Lighter gold: 5.4:1 on the green background (the brand gold is 4.4:1). */
+  color: #e8b95c;
   font-size: 0.73rem;
   font-weight: 800;
   letter-spacing: 0.16em;

@@ -10,6 +10,7 @@ interface SEOProps {
   canonical?: string;
   image?: string;
   type?: 'website' | 'article';
+  /** Kept for compatibility; the meta keywords tag is no longer rendered (search engines ignore it). */
   keywords?: string;
   author?: string;
   schema?: object | object[];
@@ -22,7 +23,6 @@ const SEO: React.FC<SEOProps> = ({
   canonical,
   image = DEFAULT_IMAGE,
   type = 'website',
-  keywords,
   author = 'UnoVitta Clínicas',
   schema,
   robots = 'index, follow'
@@ -63,7 +63,6 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:description" content={description} data-seo="true" />
       <meta name="twitter:image" content={imageUrl} data-seo="true" />
       <meta name="twitter:image:alt" content={`${fullTitle} — ${siteName}`} data-seo="true" />
-      {keywords && <meta name="keywords" content={keywords} data-seo="true" />}
       {canonical && <link rel="canonical" href={fullUrl} data-seo="true" />}
       {canonical && <link rel="alternate" type="text/markdown" href={`${fullUrl}index.md`} data-seo="true" />}
       {schema ? (

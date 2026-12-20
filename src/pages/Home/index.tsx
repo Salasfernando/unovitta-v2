@@ -71,7 +71,7 @@ const Home: React.FC = () => {
   return (
     <HomeContainer>
       <SEO 
-        title="UnoVitta | Juntos, para cuidar melhor de você"
+        title="Dentista em Brazlândia | UnoVitta Clínicas"
         description="Precisa cuidar do seu sorriso em Brazlândia? Agende uma avaliação odontológica com atendimento humanizado, tecnologia avançada e um plano claro para o seu caso." 
         keywords="avaliação odontológica em Brazlândia, clínica odontológica, dentista em Brazlândia, agendar avaliação, tratamento dentário"
         canonical="/"

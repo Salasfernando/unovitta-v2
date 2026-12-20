@@ -150,6 +150,11 @@ const ContactForm = styled.form`
   max-width: 520px;
   width: 100%;
   margin: 0 auto;
+
+  small a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 `;
 
 const FormLabel = styled.label`

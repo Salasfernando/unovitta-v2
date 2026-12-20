@@ -27,6 +27,11 @@ const ConsentCopy = styled.p`
   color: var(--color-gray-700);
   font-size: 0.9rem;
   line-height: 1.5;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 `;
 
 const ConsentActions = styled.div`

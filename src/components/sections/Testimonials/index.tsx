@@ -99,7 +99,7 @@ const CarouselButton = styled.button`
 
 const CarouselDots = styled.div`
   display: flex;
-  gap: 0.5rem;
+  gap: 0.25rem;
   justify-content: center;
   flex: 1;
 `;
@@ -117,13 +117,24 @@ const PauseButton = styled.button`
 `;
 
 const CarouselDot = styled.button<{ $active: boolean }>`
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
+  /* 24x24 px touch target; the visible dot stays 12 px. */
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
   border: none;
-  background: ${({ $active }) => ($active ? 'var(--color-primary)' : 'var(--color-gray-300)')};
+  background: none;
   cursor: pointer;
-  transition: background 0.2s ease;
+
+  &::before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: ${({ $active }) => ($active ? 'var(--color-primary)' : 'var(--color-gray-300)')};
+    transition: background 0.2s ease;
+  }
 `;
 
 const CarouselOverflow = styled.div`
@@ -217,7 +228,7 @@ const TestimonialAuthor = styled.div`
 
 const AuthorInfo = styled.div``;
 
-const AuthorName = styled.h4`
+const AuthorName = styled.h3`
   font-size: 1rem;
   font-weight: 700;
   margin-bottom: 0.2rem;
