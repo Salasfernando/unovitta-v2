@@ -231,28 +231,6 @@ const PrivacyConsent = styled.div`
   }
 `;
 
-const MapLoadNotice = styled.div`
-  display: grid;
-  min-height: 100%;
-  place-content: center;
-  justify-items: center;
-  gap: 0.8rem;
-  padding: 2rem;
-  color: var(--color-white);
-  text-align: center;
-
-  p { margin: 0; }
-
-  button {
-    padding: 0.75rem 1rem;
-    border: 0;
-    border-radius: 0.65rem;
-    background: var(--color-secondary);
-    color: var(--color-dark);
-    font-weight: 700;
-  }
-`;
-
 const ContactLabel = styled.h4`
   font-size: 1rem;
   font-weight: 700;
@@ -353,7 +331,6 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
   const [treatment, setTreatment] = useState('');
   const [bestTime, setBestTime] = useState('');
   const [privacyConsent, setPrivacyConsent] = useState(false);
-  const [mapLoaded, setMapLoaded] = useState(false);
 
   const handleContactClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const url = event.currentTarget.href;
@@ -591,20 +568,13 @@ const Contact: React.FC<ContactSectionProps> = ({ includeSEO = true }) => {
           <MapSection role="region" aria-label="Mapa de localização da clínica">
             <MapTitle>Nossa Localização</MapTitle>
             <MapContainer>
-              {mapLoaded ? (
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2716.4600899439033!2d-48.20121179276872!3d-15.663365436865906!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935bb0d587bf3913%3A0x7435c48994c69a5b!2sUnovitta%20Cl%C3%ADnicas!5e0!3m2!1spt-BR!2sbr!4v1748311575288!5m2!1spt-BR!2sbr"
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Mapa da localização da UnoVitta"
-                />
-              ) : (
-                <MapLoadNotice>
-                  <p>O mapa é fornecido pelo Google. Ao carregá-lo, seu navegador se conecta ao Google.</p>
-                  <button type="button" onClick={() => setMapLoaded(true)}>Carregar mapa do Google</button>
-                </MapLoadNotice>
-              )}
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2716.4600899439033!2d-48.20121179276872!3d-15.663365436865906!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935bb0d587bf3913%3A0x7435c48994c69a5b!2sUnovitta%20Cl%C3%ADnicas!5e0!3m2!1spt-BR!2sbr!4v1748311575288!5m2!1spt-BR!2sbr"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Mapa da localização da UnoVitta"
+              />
             </MapContainer>
           </MapSection>
         </ContactGrid>
