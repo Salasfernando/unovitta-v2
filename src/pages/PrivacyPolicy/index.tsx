@@ -39,7 +39,7 @@ const PrivacyPolicy: React.FC = () => (
       schema={privacySchema}
     />
     <h1>Política de Privacidade</h1>
-    <LastUpdated>Última atualização: 22 de outubro de 2026</LastUpdated>
+    <LastUpdated>Última atualização: 20 de dezembro de 2026</LastUpdated>
     <p>
       Esta política explica como a UnoVitta Clínicas trata dados pessoais quando você navega neste site ou inicia um contato. Ela deve ser lida junto às opções de privacidade disponíveis no aviso de cookies. O site não recebe nem armazena em um servidor próprio os dados digitados no formulário de contato.
     </p>
@@ -83,7 +83,7 @@ const PrivacyPolicy: React.FC = () => (
       <li><a href="https://unsplash.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Unsplash</a></li>
     </ul>
     <p>
-      Alguns provedores podem tratar dados fora do Brasil. A clínica deve confirmar os países de destino, os provedores efetivamente contratados e as salvaguardas aplicáveis às transferências internacionais antes de publicar esta política.
+      Alguns provedores podem tratar dados fora do Brasil.
     </p>
 
     <h2>Retenção e segurança</h2>
